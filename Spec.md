@@ -17,24 +17,25 @@ sequenceDiagram
     User ->> WebApp: メールアドレスを入力
     WebApp ->>+API: 確認メールの送信をリクエスト
     API ->> DB: トークンと有効期限を保存
-    API -->> User: 確認メールを送信
-    API ->>- WebApp: レスポンスを返却
-    WebApp ->> User: メールの送信完了を通知 
+    API -) User: 確認メールを送信
+    API -->>- WebApp: レスポンスを返却
+    WebApp -->> User: メールの送信完了を通知 
     User ->> WebApp: メールから登録画面に遷移（リンクをクリック）
     User ->> WebApp: ユーザー名とパスワードを入力して登録
     WebApp ->>+ API: 登録処理をリクエスト
     API ->> DB: トークン、有効期限を取得
-    DB ->> API: トークン、有効期限を返却
+    DB -->> API: トークン、有効期限を返却
     Note over API: トークン, 有効期限を検証
-    API ->> DB: ユーザー情報を登録, トークンを削除
-    API ->>- WebApp: レスポンスを返却
-    WebApp ->> User: ログイン画面に遷移
+    API ->> DB: ユーザー情報を登録
+    API ->> DB: トークンを削除
+    API -->>- WebApp: レスポンスを返却
+    WebApp ->> User: 登録完了を通知してログイン画面に遷移
     User ->> WebApp: メールアドレスとパスワードでログイン
     WebApp ->> API: ログイン処理をリクエスト
     API ->> DB: 認証情報を取得
-    DB ->> API: 認証情報を返却
+    DB -->> API: 認証情報を返却
     Note over API: 認証情報を検証
-    API ->> WebApp: 認証トークンをcookieにセットしてレスポンスを返却
+    API -->> WebApp: 認証トークンをcookieにセットしてレスポンスを返却
     WebApp ->> User: トップページに遷移
 ```
 </details>
